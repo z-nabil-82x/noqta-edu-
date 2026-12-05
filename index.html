@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOQTA | نُقطة - The Future of Smart Education</title>
+  <!-- خطوط عربية عصرية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS للتصميم السريع والمتجاوب -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- أيقونات Lucide -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            royal: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              600: '#6d28d9',
+              700: '#5b21b6',
+              800: '#4c1d95',
+              900: '#2e1065',
+            },
+            softpink: {
+              50: '#fdf2f8',
+              100: '#fce7f3',
+              400: '#f472b6',
+              500: '#ec4899',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(109, 40, 217, 0.12);
+    }
+    .dark .glass-card {
+      background: rgba(30, 20, 50, 0.72);
+      border: 1px solid rgba(244, 114, 182, 0.18);
+    }
+    .gradient-bg {
+      background: linear-gradient(135deg, #5b21b6 0%, #8b5cf6 50%, #ec4899 100%);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #5b21b6, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .dark .gradient-text {
+      background: linear-gradient(135deg, #c4b5fd, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-[#120b24] dark:text-slate-100 min-h-screen flex flex-col">
+
+  <!-- الشريط العلوي (Navbar) -->
+  <header class="sticky top-0 z-50 glass-card shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <!-- الشعار -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl gradient-bg flex items-center justify-center text-white font-extrabold text-2xl shadow-lg">
+          ن
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xl font-extrabold gradient-text">NOQTA | نُقطة</span>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400">كل سؤال بداية لنجاح جديد</p>
+        </div>
+      </div>
+
+      <!-- محول الأدوار لمعاينة اللوحات الأربع -->
+      <div class="hidden md:flex items-center gap-2 bg-royal-50 dark:bg-royal-900/50 p-1.5 rounded-2xl border border-royal-100 dark:border-royal-800">
+        <button onclick="switchRole('student')" id="btn-student" class="role-btn px-4 py-1.5 rounded-xl text-sm font-bold transition bg-royal-700 text-white shadow">
+          الطالب (STUDENT)
+        </button>
+        <button onclick="switchRole('owner')" id="btn-owner" class="role-btn px-4 py-1.5 rounded-xl text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:bg-white/60">
+          المالك (OWNER)
+        </button>
+        <button onclick="switchRole('admin')" id="btn-admin" class="role-btn px-4 py-1.5 rounded-xl text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:bg-white/60">
+          الإدارة (ADMIN)
+        </button>
+        <button onclick="switchRole('support')" id="btn-support" class="role-btn px-4 py-1.5 rounded-xl text-sm font-bold transition text-slate-600 dark:text-slate-300 hover:bg-white/60">
+          الدعم (SUPPORT)
+        </button>
+      </div>
+
+      <!-- أزرار التحكم (الوضع الليلي + تسجيل الدخول) -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleDarkMode()" aria-label="تبديل الوضع" class="p-2.5 rounded-xl glass-card hover:scale-105 transition text-royal-700 dark:text-softpink-400">
+          <i data-lucide="moon" id="theme-icon" class="w-5 h-5"></i>
+        </button>
+        <button onclick="openAuthModal()" class="gradient-bg text-white px-4 py-2 rounded-xl text-sm font-bold shadow-md hover:opacity-95 transition">
+          تسجيل الدخول
+        </button>
+      </div>
+    </div>
+
+    <!-- محول الأدوار للهواتف -->
+    <div class="flex md:hidden overflow-x-auto gap-2 px-4 pb-3">
+      <button onclick="switchRole('student')" id="m-btn-student" class="m-role-btn whitespace-nowrap px-3 py-1 rounded-lg text-xs font-bold bg-royal-700 text-white">الطالب</button>
+      <button onclick="switchRole('owner')" id="m-btn-owner" class="m-role-btn whitespace-nowrap px-3 py-1 rounded-lg text-xs font-bold bg-royal-100 dark:bg-royal-900 text-slate-700 dark:text-slate-200">المالك</button>
+      <button onclick="switchRole('admin')" id="m-btn-admin" class="m-role-btn whitespace-nowrap px-3 py-1 rounded-lg text-xs font-bold bg-royal-100 dark:bg-royal-900 text-slate-700 dark:text-slate-200">الإدارة</button>
+      <button onclick="switchRole('support')" id="m-btn-support" class="m-role-btn whitespace-nowrap px-3 py-1 rounded-lg text-xs font-bold bg-royal-100 dark:bg-royal-900 text-slate-700 dark:text-slate-200">الدعم الفني</button>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- 1. لوحة الطالب (STUDENT) -->
+    <section id="view-student" class="role-view space-y-6">
+      <!-- بطاقة الترحيب -->
+      <div class="gradient-bg rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2">
+          <span class="inline-block bg-white/20 backdrop-blur-md px-3 py-1 rounded-full text-xs font-semibold">
+            الصف الأول الثانوي • العام الدراسي 2026/2027
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">أهلًا بكِ في نُقطة 👋</h1>
+          <p class="text-white/90 text-sm sm:text-base max-w-xl">
+            The Future of Smart Education — جاهزة لتحدي اليوم؟ اختبري مستواكِ أو اسألي المساعد الذكي NOQTA AI في أي درس.
+          </p>
+        </div>
+        <div class="flex gap-4 w-full md:w-auto">
+          <div class="bg-white/15 backdrop-blur-md rounded-2xl p-4 flex-1 md:w-32 text-center border border-white/20">
+            <p class="text-xs text-white/80">المستوى</p>
+            <p class="text-2xl font-extrabold mt-1">12</p>
+          </div>
+          <div class="bg-white/15 backdrop-blur-md rounded-2xl p-4 flex-1 md:w-32 text-center border border-white/20">
+            <p class="text-xs text-white/80">النقاط</p>
+            <p class="text-2xl font-extrabold mt-1">1,450</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- الأقسام الرئيسية للمنصة -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="glass-card rounded-2xl p-5 hover:-translate-y-1 transition shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-royal-100 dark:bg-royal-900 text-royal-700 dark:text-royal-300 flex items-center justify-center mb-4">
+            <i data-lucide="file-check-2" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg">الامتحانات الذكية</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">امتحانات شاملة وعلى الوحدات والدروس مع تصحيح فوري وتفسير الإجابات.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 hover:-translate-y-1 transition shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-softpink-100 dark:bg-pink-950 text-softpink-500 flex items-center justify-center mb-4">
+            <i data-lucide="sparkles" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg">NOQTA AI</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">مساعدك التعليمي الذكي لشرح الدروس، تلخيص PDF، وحل المسائل خطوة بخطوة.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 hover:-translate-y-1 transition shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-600 flex items-center justify-center mb-4">
+            <i data-lucide="messages-square" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg">المراسلات والمجتمع</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">مجموعات دراسية لكل مادة وصف، ومحادثات فورية آمنة مع زملائك.</p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 hover:-translate-y-1 transition shadow-sm">
+          <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 flex items-center justify-center mb-4">
+            <i data-lucide="award" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-bold text-lg">المكتبة والشهادات</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">ملخصات منظمة، تحديات أسبوعية، وشهادات إنجاز إلكترونية برقم تحقق.</p>
+        </div>
+      </div>
+
+      <!-- معاينة تفاعلية لمساعد NOQTA AI -->
+      <div class="glass-card rounded-3xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+            <h2 class="font-bold text-lg">معاينة سريعة: مساعد NOQTA AI</h2>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-royal-100 dark:bg-royal-900 text-royal-700 dark:text-royal-300 font-semibold">جاهز للربط بـ Gemini API</span>
+        </div>
+        <div id="ai-chat-box" class="bg-white/60 dark:bg-black/20 rounded-2xl p-4 h-36 overflow-y-auto space-y-2 text-sm mb-3 border border-slate-200/60 dark:border-slate-700/50">
+          <div class="bg-royal-100 dark:bg-royal-900/70 text-royal-900 dark:text-royal-100 p-3 rounded-xl inline-block max-w-lg">
+            أهلًا بكِ! أنا مساعد <strong>NOQTA AI</strong>. اكتبي أي سؤال دراسي وسأساعدكِ في فهمه خطوة بخطوة.
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <input id="ai-input" type="text" placeholder="اكتبي سؤالك هنا للتجربة..." class="flex-1 rounded-xl px-4 py-2.5 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-royal-600" />
+          <button onclick="demoAiReply()" class="gradient-bg text-white px-5 py-2.5 rounded-xl text-sm font-bold hover:opacity-95 transition">إرسال</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. مركز التحكم الرئيسي للمالك (OWNER) -->
+    <section id="view-owner" class="role-view hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-softpink-500">الصلاحية العليا المحمية</span>
+          <h1 class="text-2xl font-extrabold">مركز التحكم الرئيسي (OWNER)</h1>
+        </div>
+        <button class="gradient-bg text-white px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-2 w-fit">
+          <i data-lucide="user-plus" class="w-4 h-4"></i>
+          إضافة مدير وتحديد صلاحياته
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card p-5 rounded-2xl">
+          <p class="text-xs text-slate-500">إجمالي الطلاب</p>
+          <p class="text-2xl font-extrabold mt-1 text-royal-700 dark:text-royal-300">في انتظار الربط</p>
+        </div>
+        <div class="glass-card p-5 rounded-2xl">
+          <p class="text-xs text-slate-500">المديرون والمشرفون</p>
+          <p class="text-2xl font-extrabold mt-1 text-softpink-500">1 (Owner)</p>
+        </div>
+        <div class="glass-card p-5 rounded-2xl">
+          <p class="text-xs text-slate-500">الامتحانات وبنك الأسئلة</p>
+          <p class="text-2xl font-extrabold mt-1">0 سؤال</p>
+        </div>
+        <div class="glass-card p-5 rounded-2xl">
+          <p class="text-xs text-slate-500">حالة الخادم والأمان</p>
+          <p class="text-sm font-bold mt-2 text-emerald-600">جاهز لإعداد Firebase</p>
+        </div>
+      </div>
+
+      <div class="glass-card p-6 rounded-3xl space-y-3">
+        <h3 class="font-bold text-lg">وحدات إدارة المالك</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+          <div class="p-3.5 rounded-xl bg-white/70 dark:bg-white/5 border border-royal-100 dark:border-royal-800">🔐 إدارة المديرين والصلاحيات</div>
+          <div class="p-3.5 rounded-xl bg-white/70 dark:bg-white/5 border border-royal-100 dark:border-royal-800">📚 إدارة الصفوف والمواد والوحدات</div>
+          <div class="p-3.5 rounded-xl bg-white/70 dark:bg-white/5 border border-royal-100 dark:border-royal-800">🤖 إعدادات الذكاء الاصطناعي والاستهلاك</div>
+          <div class="p-3.5 rounded-xl bg-white/70 dark:bg-white/5 border border-royal-100 dark:border-royal-800">🏆 إدارة المسابقات والجوائز</div>
+          <div class="p-3.5 rounded-xl bg-white/70 dark:bg-white/5 border border-royal-100 dark:border-royal-800">🛡️ سجل العمليات الإدارية الحساسة</div>
+          <div class="p-3.5 rounded-xl bg-white/70 dark:bg-white/5 border border-royal-100 dark:border-royal-800">⚙️ إعدادات المنصة العامة</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. مركز الإدارة (ADMIN) -->
+    <section id="view-admin" class="role-view hidden space-y-6">
+      <div>
+        <span class="text-xs font-bold text-royal-600">لوحة الإشراف التعليمي</span>
+        <h1 class="text-2xl font-extrabold">مركز الإدارة (ADMIN)</h1>
+        <p class="text-sm text-slate-500">تظهر الوظائف هنا بناءً على الصلاحيات الممنوحة من المالك فقط.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="glass-card p-5 rounded-2xl">
+          <h3 class="font-bold mb-2">إدارة الامتحانات والأسئلة</h3>
+          <p class="text-xs text-slate-500">إنشاء امتحانات (اختيار من متعدد، صح وخطأ، مقالي، إجابات قصيرة) وإضافة التفسيرات والصور.</p>
+        </div>
+        <div class="glass-card p-5 rounded-2xl">
+          <h3 class="font-bold mb-2">المكتبة والملخصات</h3>
+          <p class="text-xs text-slate-500">رفع ملفات PDF وأوراق العمل وتصنيفها حسب الصف والمادة والوحدة.</p>
+        </div>
+        <div class="glass-card p-5 rounded-2xl">
+          <h3 class="font-bold mb-2">الإشراف على المجتمع والبلاغات</h3>
+          <p class="text-xs text-slate-500">متابعة المنشورات التعليمية، مراجعة البلاغات، ومتابعة تقارير أداء الطلاب.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. الدعم الفني (SUPPORT) -->
+    <section id="view-support" class="role-view hidden space-y-6">
+      <div>
+        <span class="text-xs font-bold text-softpink-500">خدمة الطلاب</span>
+        <h1 class="text-2xl font-extrabold">مركز الدعم الفني (SUPPORT)</h1>
+      </div>
+      <div class="glass-card p-6 rounded-3xl">
+        <div class="flex flex-wrap gap-3 mb-4 text-xs font-bold">
+          <span class="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-800">طلبات جديدة: 0</span>
+          <span class="px-3 py-1.5 rounded-lg bg-blue-100 text-blue-800">قيد المتابعة: 0</span>
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800">تم الحل: 0</span>
+        </div>
+        <p class="text-sm text-slate-500">صندوق استقبال طلبات الدعم جاهز للربط بقاعدة البيانات لاستقبال محادثات الطلاب، تصنيف المشكلات، وتحويل الطلبات للإدارة.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة تسجيل الدخول المبدئية -->
+  <div id="auth-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-white dark:bg-[#1b1136] rounded-3xl max-w-md w-full p-6 shadow-2xl border border-royal-100 dark:border-royal-800 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-extrabold gradient-text">تسجيل الدخول إلى NOQTA</h3>
+        <button onclick="closeAuthModal()" class="text-slate-400 hover:text-slate-600">✕</button>
+      </div>
+      <p class="text-xs text-slate-500">سيتم ربط هذه الواجهة بـ Firebase Authentication في المرحلة القادمة.</p>
+      <input type="email" placeholder="البريد الإلكتروني" class="w-full rounded-xl px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+      <input type="password" placeholder="كلمة المرور" class="w-full rounded-xl px-4 py-2.5 text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+      <button onclick="closeAuthModal()" class="w-full gradient-bg text-white py-2.5 rounded-xl font-bold text-sm">دخول</button>
+    </div>
+  </div>
+
+  <!-- التذييل -->
+  <footer class="glass-card mt-12 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p class="font-bold text-royal-700 dark:text-royal-300">NOQTA | نُقطة — The Future of Smart Education</p>
+    <p class="mt-1">كل سؤال بداية لنجاح جديد • الإصدار التأسيسي (المرحلة 1)</p>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      const icon = document.getElementById('theme-icon');
+      const isDark = document.documentElement.classList.contains('dark');
+      icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      lucide.createIcons();
+    }
+
+    function switchRole(role) {
+      document.querySelectorAll('.role-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + role).classList.remove('hidden');
+
+      document.querySelectorAll('.role-btn').forEach(btn => {
+        btn.classList.remove('bg-royal-700', 'text-white', 'shadow');
+        btn.classList.add('text-slate-600', 'dark:text-slate-300');
+      });
+      const activeBtn = document.getElementById('btn-' + role);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-royal-700', 'text-white', 'shadow');
+        activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+      }
+    }
+
+    function openAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function demoAiReply() {
+      const input = document.getElementById('ai-input');
+      const chatBox = document.getElementById('ai-chat-box');
+      const text = input.value.trim();
+      if (!text) return;
+
+      chatBox.innerHTML += `<div class="text-left"><span class="bg-softpink-100 dark:bg-pink-950 text-slate-800 dark:text-pink-100 p-2.5 rounded-xl inline-block max-w-lg">${text}</span></div>`;
+      input.value = '';
+
+      setTimeout(() => {
+        chatBox.innerHTML += `<div><span class="bg-royal-100 dark:bg-royal-900/70 text-royal-900 dark:text-royal-100 p-2.5 rounded-xl inline-block max-w-lg">تم استلام سؤالك بنجاح! في المرحلة القادمة سيتم ربط هذه الخانة بخادم Gemini API لتقديم الشرح الكامل والحلول التفاعلية.</span></div>`;
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }, 400);
+    }
+  </script>
+</body>
+</html>
